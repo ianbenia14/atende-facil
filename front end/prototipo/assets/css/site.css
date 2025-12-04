@@ -1,0 +1,79 @@
+/* site.css - added by assistant
+   Breakpoints: 768px (mobile/tablet), 1200px (desktop)
+   High-contrast mode: body.high-contrast
+*/
+:root{
+  --bg:#ffffff;
+  --fg:#111827;
+  --accent:#0ea5a4;
+  --muted:#6b7280;
+}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height:1.4;
+  margin:0;
+  padding:0;
+}
+header, main, footer, nav, section, article { display:block; }
+
+/* active menu link */
+a.active, .menu a.active { font-weight:700; text-decoration:underline; }
+
+/* cart counter badge */
+.cart-count{
+  display:inline-block;
+  min-width:20px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:var(--accent);
+  color:white;
+  font-size:12px;
+  vertical-align:middle;
+}
+
+/* High contrast mode */
+body.high-contrast{
+  --bg:#000000;
+  --fg:#ffffff;
+  --accent:#ffff00;
+  filter: none;
+}
+body.high-contrast a{ color:var(--accent); }
+
+/* simple carousel container */
+.carousel{ position:relative; overflow:hidden; }
+.carousel-track{ display:flex; transition:transform .45s ease; }
+.carousel-slide{ min-width:100%; box-sizing:border-box; }
+
+/* controls */
+.carousel-control{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.4); color:white; border:none; padding:8px; cursor:pointer; }
+.carousel-control.prev{ left:8px; }
+.carousel-control.next{ right:8px; }
+
+/* responsive breakpoints */
+@media (max-width: 767px){
+  /* mobile */
+  .container{ padding:12px; }
+}
+@media (min-width: 768px) and (max-width: 1199px){
+  /* tablet */
+  .container{ padding:20px; max-width:720px; margin:0 auto; }
+}
+@media (min-width: 1200px){
+  /* desktop */
+  .container{ padding:24px; max-width:1100px; margin:0 auto; }
+}
+
+/* utility for visually-hidden accessibility */
+.visually-hidden{
+  position:absolute!important;
+  height:1px; width:1px;
+  overflow:hidden; clip:rect(1px,1px,1px,1px);
+  white-space:nowrap;
+}
+
+/* active-on-scroll class toggling example */
+.scroll-active{ transition:opacity .3s ease; opacity:1; }
+.scroll-inactive{ opacity:.4; }

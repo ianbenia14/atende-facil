@@ -1,0 +1,540 @@
+/* ======================================================= */
+/* === ESTILOS GERAIS DO PROJETO ATENDE FÁCIL === */
+/* ======================================================= */
+
+/* Definição de Cores do Protótipo (Sem Rosa) */
+:root {
+    --color-dark-green: #194435; /* Fundo do header/footer/Botões Principais Escuros */
+    --color-text-light: #F7F7F7; /* Texto em fundos escuros */
+    --color-background-light: #F7F7F7; /* Fundo principal */
+    --color-highlight: #75a28c; /* Destaque, logo e botões em verde claro */
+    --color-light-background: #eaf1ee; /* Fundo muito claro (para cards e side menu) */
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--color-background-light);
+    color: #333333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- ESTILOS DO CABEÇALHO (HEADER) --- */
+.main-header {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    padding: 15px 0;
+}
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-highlight);
+}
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+}
+.nav-link {
+    color: var(--color-text-light);
+    transition: color 0.2s;
+}
+.nav-link:hover {
+    color: var(--color-highlight);
+}
+.nav-link-active {
+    font-weight: bold;
+    color: var(--color-highlight);
+}
+
+
+/* --- NOVO: ÍCONE DO MENU LATERAL --- */
+.menu-icon {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+    margin-right: 15px;
+    display: block; 
+}
+
+/* --- NOVO: MENU LATERAL (SIDE MENU) --- */
+.side-menu {
+    height: 100%;
+    width: 0; /* Inicialmente oculto */
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    background-color: var(--color-light-background); 
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 60px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu.open {
+    width: 300px; /* Largura aberta */
+}
+
+.close-btn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+}
+
+.menu-header {
+    padding: 15px 20px;
+    color: var(--color-dark-green);
+    border-bottom: 1px solid #ccc;
+}
+
+.menu-links {
+    padding: 10px 0;
+    flex-grow: 1;
+}
+
+.menu-item {
+    padding: 15px 20px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #333;
+    display: block;
+    transition: background-color 0.2s;
+    font-weight: bold;
+}
+
+.menu-item:hover {
+    background-color: #e0e6e3;
+}
+
+/* Estilo para a opção de destaque (Cancelar agendamento) */
+.menu-highlight {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+}
+
+.menu-highlight:hover {
+    background-color: #2b5749;
+}
+
+/* Estilo para o botão "Editar perfil" (Rodapé do menu) */
+.menu-footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #ccc;
+}
+
+.edit-profile-btn {
+    background-color: var(--color-highlight);
+    color: var(--color-dark-green);
+    padding: 12px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.edit-profile-btn:hover {
+    background-color: #619178;
+}
+
+
+/* --- ESTILOS GERAIS DE CONTEÚDO --- */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ======================================================= */
+/* === ESTILOS TELA DE EDIÇÃO DE PERFIL (MANTIDOS) === */
+/* ======================================================= */
+
+.profile-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+}
+/* Seta de Voltar para Home (Padrão) */
+.back-home-link {
+    font-size: 30px; 
+    font-weight: bold;
+    color: var(--color-dark-green);
+    text-decoration: none;
+    margin-right: 20px;
+    transition: color 0.2s;
+}
+.back-home-link:hover {
+    color: var(--color-highlight);
+}
+.profile-title-group {
+    display: flex;
+    align-items: flex-end;
+}
+.profile-title h1 {
+    color: var(--color-dark-green);
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+.profile-title p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+.photo-placeholder {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #666;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: var(--color-dark-green);
+    margin-bottom: 5px;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+.form-group input:focus {
+    border-color: var(--color-highlight);
+    outline: none;
+}
+/* Botão Salvar (Padrão Dark Green) */
+.save-button {
+    width: 100%;
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    border: none;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 30px;
+}
+.save-button:hover {
+    background-color: #2b5749;
+}
+
+/* ======================================================= */
+/* === NOVO: ESTILOS TELA DE DETALHES DO AGENDAMENTO === */
+/* ======================================================= */
+
+.appointment-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.appointment-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+}
+
+.appointment-header h1 {
+    color: var(--color-dark-green);
+    font-size: 28px;
+}
+
+.status-box {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-label {
+    font-weight: bold;
+    color: var(--color-dark-green);
+    font-size: 18px;
+}
+
+.status-tag {
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.status-scheduled {
+    background-color: var(--color-highlight); /* Verde Claro para Agendado */
+}
+
+.detail-card {
+    background-color: var(--color-light-background); /* Fundo claro para os cards */
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    border: 1px solid #e0e0e0;
+}
+
+.detail-card h2 {
+    color: var(--color-dark-green);
+    font-size: 20px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--color-highlight);
+}
+
+.detail-group {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+}
+.detail-group:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #555;
+}
+
+.detail-value {
+    font-weight: normal;
+    text-align: right;
+}
+
+/* Estilos Específicos para a seção de Valores (Maior destaque) */
+.payment-details .detail-group {
+    font-size: 15px;
+}
+
+.payment-details h2 {
+    border-bottom: none;
+}
+
+.total-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid var(--color-dark-green); /* Linha grossa para o total */
+    border-bottom: none !important;
+    font-size: 18px;
+}
+
+.total-value {
+    color: var(--color-dark-green);
+    font-weight: bold;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.action-btn {
+    flex-grow: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cancel-btn {
+    background-color: #dc3545; /* Vermelho para Cancelar */
+    color: var(--color-text-light);
+}
+
+.cancel-btn:hover {
+    background-color: #c82333;
+}
+
+.contact-btn {
+    background-color: var(--color-dark-green); /* Verde Escuro para Contato */
+    color: var(--color-text-light);
+}
+
+.contact-btn:hover {
+    background-color: #2b5749;
+}
+
+
+/* --- ESTILOS DO RODAPÉ (FOOTER) --- */
+.main-footer {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    padding: 30px 0 10px 0;
+    margin-top: 50px;
+    text-align: center;
+}
+.footer-columns {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    text-align: left;
+}
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+.footer-column h4 {
+    color: var(--color-highlight);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+.footer-column a {
+    transition: color 0.2s;
+}
+.footer-column a:hover {
+    color: var(--color-highlight);
+}
+.logo-col {
+    flex: 2;
+    font-size: 30px;
+    color: var(--color-highlight);
+}
+.copyright {
+    margin-top: 30px;
+    font-size: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 10px;
+}
+
+/* Botão fixo */
+.alto-contraste-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 18px;
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 9999;
+}
+
+/* Estilo do modo de Alto Contraste */
+body.alto-contraste {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+/* Links */
+body.alto-contraste a {
+    color: #ff0 !important;
+    text-decoration: underline !important;
+}
+
+/* Elementos comuns */
+body.alto-contraste header,
+body.alto-contraste footer,
+body.alto-contraste section,
+body.alto-contraste div,
+body.alto-contraste .card,
+body.alto-contraste button,
+body.alto-contraste input {
+    background: #111 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .profile-container {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+    .appointment-container {
+        padding: 20px;
+    }
+    .profile-title h1, .appointment-header h1 {
+        font-size: 24px;
+    }
+    .back-home-link {
+        font-size: 24px;
+        margin-right: 10px;
+    }
+    .profile-header, .appointment-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .profile-title-group {
+         margin-bottom: 15px;
+    }
+    .top-nav {
+        display: none;
+    }
+    .action-buttons {
+        flex-direction: column;
+    }
+}

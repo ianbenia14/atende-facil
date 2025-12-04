@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atende Fácil - Histórico de Serviços</title>
+    
+    <link rel="stylesheet" href="css/12.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+    <div class="side-menu" id="sideMenu">
+      <button class="close-btn">&times;</button>
+
+      <div class="menu-header">
+        <h3>Menu Atende Fácil</h3>
+      </div>
+
+      <nav class="menu-links">
+        <a href="3home.html" class="menu-item">Início (Home)</a>
+        <a href="11agendamento.html" class="menu-item">Meus agendamentos</a>
+        <a href="7chatC.html" class="menu-item">Chat</a>
+        <a href="historico12.html" class="menu-item menu-highlight">Histórico de serviços</a>
+        <a href="4favoritados.html" class="menu-item">Favoritos</a>
+      </nav>
+
+      <div class="menu-footer">
+        <a href="6PerfilC.html" class="edit-profile-btn">Editar perfil</a>
+      </div>
+    </div>
+
+    
+    <header class="main-header">
+        <div class="header-content">
+            <button class="menu-icon" id="menuIcon">&#9776;</button>
+            <div class="logo"><span class="logo-text">Atende Fácil</span></div>
+            <nav class="top-nav">
+                <a href="#" class="nav-link nav-link-active">Serviços</a>
+                <a href="#" class="nav-link">Carrinho (0)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <div class="history-container">
+            
+            <div class="history-header">
+                <a href="3home.html" class="back-home-link" id="backHomeLink">
+                    &larr; 
+                </a>
+                <h1>Histórico de Serviços Realizados</h1>
+            </div>
+            
+            <div class="history-card">
+                <div class="card-summary">
+                    <span class="service-type">Faxineira (Limpeza Pesada 8h)</span>
+                    <span class="service-date">Concluído em: 15/11/2025</span>
+                </div>
+
+                <div class="card-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Profissional:</span>
+                        <span class="detail-value">Joana dos Santos</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Valor Total:</span>
+                        <span class="detail-value total-paid">R$ 280,00</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value status-completed">Serviço Concluído</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Avaliação:</span>
+                        <span class="detail-value rating-value">★★★★★ (5.0)</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button class="action-btn-secondary details-btn" data-service-id="123">Ver Detalhes</button>
+                    <button class="action-btn-secondary rate-btn rated" data-service-id="123" disabled>Avaliado</button>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <div class="card-summary">
+                    <span class="service-type">Eletricista (Reparo de Curto-circuito)</span>
+                    <span class="service-date">Concluído em: 01/12/2025</span>
+                </div>
+
+                <div class="card-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Profissional:</span>
+                        <span class="detail-value">Carlos Oliveira</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Valor Total:</span>
+                        <span class="detail-value total-paid">R$ 120,00</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value status-completed">Serviço Concluído</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Avaliação:</span>
+                        <span class="detail-value rating-pending">Pendente</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button class="action-btn-secondary details-btn" data-service-id="456">Ver Detalhes</button>
+                    <button class="action-btn-primary rate-btn" data-service-id="456">Avaliar Serviço</button>
+                </div>
+            </div>
+
+            <div class="history-card status-cancelled">
+                <div class="card-summary">
+                    <span class="service-type">Lavadeira (Peças Delicadas)</span>
+                    <span class="service-date">Cancelado em: 20/10/2025</span>
+                </div>
+
+                <div class="card-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Profissional:</span>
+                        <span class="detail-value">Não Aplicável</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Valor Estornado:</span>
+                        <span class="detail-value total-paid">R$ 100,00</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value status-cancelled-text">Cancelado pelo Usuário</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Avaliação:</span>
+                        <span class="detail-value rating-none">N/A</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button class="action-btn-secondary details-btn" data-service-id="789">Ver Detalhes</button>
+                    <button class="action-btn-secondary rate-btn" data-service-id="789" disabled>Não Avaliável</button>
+                </div>
+            </div>
+            
+        </div>
+        
+    </main>
+
+
+    <footer class="main-footer">
+        <div class="footer-columns">
+            <div class="footer-column logo-col">
+                <span class="logo-text">Atende Fácil</span>
+            </div>
+            <div class="footer-column">
+                <h4>SOBRE</h4>
+                <ul>
+                    <li><a href="#">Informações da empresa</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>SUPORTE</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Telefone</a></li>
+                    <li><a href="#">Chat</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2024 Atende Fácil. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="javascript/js/12.js"></script> 
+    <script src="assets/js/site.js"></script>
+</body>
+</html>

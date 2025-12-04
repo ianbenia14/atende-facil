@@ -1,0 +1,275 @@
+:root {
+    --color-dark-green: #194435;
+    --color-highlight: #75a28c;
+    --color-text-light: #F7F7F7;
+    --color-background-dark: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: var(--color-text-light);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.hero-header {
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--color-background-dark);
+    
+    background-image: linear-gradient(
+        180deg, 
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.6) 10%,
+        var(--color-dark-green) 100%
+    );
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.top-bar {
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+
+.app-logo-small {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 30px;
+    margin-left: 50px;
+}
+
+.nav-item {
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-item:hover {
+    color: var(--color-highlight);
+}
+
+.user-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.action-btn-login {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 15px;
+    transition: color 0.2s;
+}
+
+.action-btn-login:hover {
+    color: var(--color-highlight);
+}
+
+.action-btn-register {
+    background-color: var(--color-highlight);
+    color: var(--color-dark-green);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.action-btn-register:hover {
+    background-color: #619178;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 80vh;
+    position: relative;
+    top: 60px;
+    padding-top: 60px;
+}
+
+.hero-logo-box {
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.app-logo-large {
+    width: 150px;
+    height: auto;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-action-btn {
+    background-color: var(--color-highlight);
+    color: var(--color-dark-green);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+}
+
+.hero-action-btn:hover {
+    background-color: #619178;
+}
+
+.content-grid {
+    background-color: var(--color-dark-green);
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--color-text-light);
+}
+
+/* --- ESTILOS PARA OS CARDS DENTRO DO HERO (ADICIONADOS) --- */
+
+.service-cards-hero {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 30px auto 0;
+}
+
+.service-card-item {
+    background: var(--color-text-light);
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image-hero {
+    height: 150px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.service-img-hero {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-title-hero {
+    font-size: 16px;
+    color: var(--color-dark-green);
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.card-btn-hero {
+    width: 100%;
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    border: none;
+    padding: 12px 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.card-btn-hero:hover {
+    background-color: #2b5749;
+}
+
+.content-grid .section-title {
+    color: var(--color-text-light); 
+    padding-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .top-bar {
+        padding: 0 20px;
+    }
+    .main-nav {
+        display: none;
+    }
+    .hero-title {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .service-card-item {
+        width: 90%;
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero-title {
+        font-size: 28px;
+    }
+    .app-logo-large {
+        width: 120px;
+    }
+    .hero-action-btn {
+        font-size: 16px;
+        padding: 12px 30px;
+    }
+}

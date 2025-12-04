@@ -1,0 +1,387 @@
+:root {
+    --color-dark-green: #194435;
+    --color-text-light: #F7F7F7;
+    --color-background-light: #F7F7F7;
+    --color-highlight: #75a28c;
+    --color-light-background: #eaf1ee;
+    --color-red: #dc3545;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: var(--color-background-light);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Cabeçalho principal (Header) */
+.main-header {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    padding: 15px 20px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.menu-icon {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+    margin-right: 15px;
+    display: block; 
+}
+
+.side-menu {
+    height: 100vh; /* Altura total da viewport */
+    width: 0;
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    background-color: var(--color-light-background); 
+    overflow-x: hidden;
+    transition: 0.3s;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu.open {
+    width: 300px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; /* Reduzido de 0 para 10px */
+    right: 25px;
+    font-size: 36px;
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.menu-header {
+    padding: 60px 20px 15px 20px; /* Padding top aumentado para dar espaço ao botão X */
+    color: var(--color-dark-green);
+    border-bottom: 1px solid #ccc;
+    flex-shrink: 0; /* Não encolhe */
+}
+
+.menu-links {
+    padding: 10px 0;
+    flex: 1; /* Ocupa o espaço disponível */
+    overflow-y: auto; /* Scroll se necessário */
+    min-height: 0; /* Importante para o flex funcionar corretamente */
+}
+
+.menu-item {
+    padding: 15px 20px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #333;
+    display: block;
+    transition: background-color 0.2s;
+    font-weight: bold;
+}
+
+.menu-item:hover {
+    background-color: #e0e6e3;
+}
+
+.menu-highlight {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+}
+
+.menu-highlight:hover {
+    background-color: #2b5749;
+}
+
+.menu-footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #ccc;
+    flex-shrink: 0; /* Não encolhe */
+    background-color: var(--color-light-background); /* Garante fundo */
+}
+
+.edit-profile-btn {
+    background-color: var(--color-highlight);
+    color: var(--color-dark-green);
+    padding: 12px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.edit-profile-btn:hover {
+    background-color: #619178;
+}
+
+
+.logo {
+    font-size: 1.2em;
+    font-weight: bold;
+    flex-grow: 1;
+}
+
+.cart-info {
+    color: var(--color-highlight);
+    font-weight: bold;
+}
+
+.chat-area {
+    display: flex;
+    flex-grow: 1;
+    max-width: 1200px;
+    margin: 20px auto;
+    width: 90%;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Lista de Conversas (WhatsApp-like) */
+.conversation-list {
+    width: 30%;
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+    background-color: var(--color-light-background);
+}
+
+.conversation-item {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.conversation-item:hover, .conversation-item.active {
+    background-color: var(--color-highlight);
+    color: var(--color-dark-green);
+}
+
+.conversation-item.active .last-message {
+    color: var(--color-dark-green);
+}
+
+.prestador-name {
+    font-weight: bold;
+    display: block;
+    color: var(--color-dark-green);
+}
+
+.last-message {
+    font-size: 0.85em;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Container do Chat (área da conversa ativa) */
+.chat-container {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    background-color: var(--color-highlight);
+    color: var(--color-dark-green);
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+.chat-messages {
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: var(--color-background-light);
+}
+
+/* Estilos de Mensagem */
+.message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    line-height: 1.4;
+    max-width: 60%;
+    clear: both;
+    position: relative;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.message p {
+    margin: 5px 0 0 0;
+    font-size: 0.9em;
+}
+
+.message .user-label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.8em;
+    color: var(--color-dark-green);
+}
+
+.message .timestamp {
+    font-size: 0.7em;
+    color: #999;
+    position: absolute;
+    bottom: 2px;
+}
+
+.prestador {
+    float: left;
+    background-color: #e6e6e6;
+    text-align: left;
+}
+
+.prestador .timestamp {
+    right: 5px;
+}
+
+.cliente {
+    float: right;
+    background-color: #dcf8c6;
+    text-align: right;
+}
+
+.cliente .user-label {
+    text-align: left;
+}
+
+.cliente p {
+    text-align: left;
+}
+
+.cliente .timestamp {
+    left: 5px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    background-color: var(--color-light-background);
+}
+
+#message-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+#send-button {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#send-button:hover {
+    background-color: #2b5749;
+}
+
+/* Rodapé principal (Footer) */
+.main-footer {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    padding: 30px 20px 15px;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.footer-logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    align-self: flex-start;
+    color: var(--color-highlight);
+}
+
+.footer-section {
+    margin-left: 50px;
+}
+
+.footer-section h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--color-highlight);
+}
+
+.footer-section p {
+    margin: 0 0 5px 0;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+.copyright {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 0.8em;
+    color: #ccc;
+}
+
+@media (max-width: 768px) {
+    .chat-area {
+        flex-direction: column;
+    }
+
+    .conversation-list {
+        width: 100%;
+        height: 200px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .chat-container {
+        width: 100%;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-section {
+        margin: 15px 0 0 0;
+    }
+}

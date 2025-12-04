@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atende Fácil - Lavadeira</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-container { position: relative; display: inline-block; margin-left: 20px; }
+        .cart-btn { background: none; border: none; cursor: pointer; position: relative; padding: 10px; font-size: 1.5rem; color: #333; transition: color 0.3s; }
+        .cart-btn:hover { color: #007bff; }
+        .cart-count { position: absolute; top: -5px; right: -5px; background-color: #ff4757; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .cart-dropdown { display: none; position: absolute; right: 0; top: 100%; width: 300px; background: white; border: 1px solid #ddd; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 1000; padding: 15px; }
+        .cart-container:hover .cart-dropdown { display: block; }
+        .cart-items { max-height: 300px; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .cart-total { margin-top: 15px; padding-top: 15px; border-top: 2px solid #007bff; font-weight: bold; display: flex; justify-content: space-between; }
+        .cart-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .cart-actions button { flex: 1; padding: 8px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-view-cart { background: #f8f9fa; color: #333; }
+        .btn-checkout { background: #007bff; color: white; }
+        .empty-cart { text-align: center; color: #666; padding: 20px; }
+        .remove-item { background: none; border: none; color: #ff4757; cursor: pointer; padding: 2px 5px; }
+    </style>
+</head>
+<body>
+    <div class="side-menu" id="sideMenu">
+        <button class="close-btn">&times;</button>
+        <div class="menu-header">
+            <h3>Menu Atende Fácil</h3>
+        </div>
+        <nav class="menu-links">
+            <a href="3home.html" class="menu-item menu-highlight">Início (Home)</a>
+            <a href="11agendamento.html" class="menu-item">Meus agendamentos</a>
+            <a href="7chatC.html" class="menu-item">Chat</a>
+            <a href="historico12.html" class="menu-item">Histórico de serviços</a>
+            <a href="#" class="menu-item">Favoritos</a>
+        </nav>
+        <div class="menu-footer">
+            <a href="6PerfilC.html" class="edit-profile-btn">Editar perfil</a>
+        </div>
+    </div>
+    
+    <header class="main-header">
+        <div class="header-content">
+            <button class="menu-icon" id="menuIcon">&#9776;</button>
+            <div class="logo">
+                <span class="logo-text">Atende Fácil</span>
+            </div>
+            <nav class="top-nav">
+                <input type="text" placeholder="Buscar..." class="search-input">
+            </nav>
+            <div class="cart-container">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <div class="cart-dropdown" id="cartDropdown">
+                    <h4>Seu Carrinho</h4>
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">Carrinho vazio</div>
+                    </div>
+                    <div class="cart-total" style="display: none;" id="cartTotal">
+                        <span>Total:</span>
+                        <span>R$ <span id="cartTotalValue">0</span></span>
+                    </div>
+                    <div class="cart-actions" style="display: none;" id="cartActions">
+                        <button class="btn-view-cart" onclick="window.location.href='carrinho.html'">Ver Carrinho</button>
+                        <button class="btn-checkout" onclick="window.location.href='checkout.html'">Finalizar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="location-banner">
+        <div class="location-content">
+            <span class="location-text">LOCALIZE O PROFISSIONAL MAIS PRÓXIMA DE VOCÊ:</span>
+            <input type="text" placeholder="Informe seu CEP" class="location-input">
+            <span class="location-or">ou</span>
+            <input type="text" placeholder="Informe sua Cidade" class="location-input">
+            <button class="location-button">Localizar Q</button>
+            <span class="location-or">ou</span>
+            <div class="location-geo">
+                <span class="geo-icon">🌐</span>
+                <span class="geo-text">Usar minha localização</span>
+                <p class="geo-consent">Concordo em fornecer minha localização geográfica atual.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="our-services">
+            <h2 class="section-title-highlight">Lavadeira</h2>
+            <div class="service-cards-large">
+                <div class="service-card-large">
+                    <div class="service-image">
+                        <img src="./imgs/162411741-portrait-of-laundry-worker-during-daily-work.jpg"Lavadeira Profissional" class="service-image">
+                    </div>
+                    <h3>Lavadeira 1</h3>
+                    <h4>Preço: 40-120/Hora
+                        Tempo: De 2-6 Horas
+                    </h4>
+                    <h5>Área de atuação: Recife-Jaboatão</h5>
+                    <h6>⭐⭐⭐⭐</h6>
+                    <button class="service-btn" onclick="addToCart('Lavadeira 1', 40, 120)">ADICIONAR AO CARRINHO</button>
+                </div>
+                <div class="service-card-large">
+                    <div class="service-image">
+                        <img src="./imgs/lavadeira-no-trabalho_1098-16170.avif" alt="Lavadeira Experiente" class="service-image">
+                    </div>
+                    <h3>Lavadeira 2</h3>
+                    <h4>Preço: 80-180/Hora
+                        Tempo: De 3-8 Horas
+                    </h4>
+                    <h5>Área de atuação: Recife</h5>
+                    <h6>⭐⭐⭐⭐⭐</h6>
+                    <button class="service-btn" onclick="addToCart('Lavadeira 2', 80, 180)">ADICIONAR AO CARRINHO</button>
+                </div>
+                <div class="service-card-large">
+                    <div class="service-image">
+                        <img src="./imgs/mulher-segurando-uma-pilha-de-roupas-limpas_23-2149117036.avif" alt="Especialista em Lavagem" class="service-image">
+                    </div>
+                    <h3>Lavadeira 3</h3>
+                    <h4>Preço: 250/Hora
+                        Tempo: Até 6 Horas
+                    </h4>
+                    <h5>Área de atuação: Recife</h5>
+                    <h6>⭐⭐⭐⭐⭐</h6>
+                    <button class="service-btn" onclick="addToCart('Lavadeira 3', 250, 250)">ADICIONAR AO CARRINHO</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-columns">
+            <div class="footer-column logo-col">
+                <span class="logo-text">Atende Fácil</span>
+            </div>
+            <div class="footer-column">
+                <h4>SOBRE</h4>
+                <ul>
+                    <li><a href="#">Informações da empresa</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>SUPORTE</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Telefone</a></li>
+                    <li><a href="#">Chat</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2024 Atende Fácil. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="javascript/js/03.js"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+        function updateCartDropdown() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartActions = document.getElementById('cartActions');
+            const cartTotalValue = document.getElementById('cartTotalValue');
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Carrinho vazio</div>';
+                cartTotal.style.display = 'none';
+                cartActions.style.display = 'none';
+                return;
+            }
+            let itemsHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>R$ ${item.price.toFixed(2)} x ${item.quantity}h</small>
+                        </div>
+                        <div>
+                            <strong>R$ ${itemTotal.toFixed(2)}</strong><br>
+                            <button class="remove-item" onclick="removeFromCart(${index})" title="Remover">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            cartItems.innerHTML = itemsHTML;
+            cartTotalValue.textContent = total.toFixed(2);
+            cartTotal.style.display = 'flex';
+            cartActions.style.display = 'flex';
+        }
+        function addToCart(name, minPrice, maxPrice) {
+            const price = (minPrice + maxPrice) / 2;
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    service: 'Lavadeira'
+                });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDropdown();
+            const btn = event.target;
+            const originalText = btn.textContent;
+            const originalBg = btn.style.backgroundColor;
+            btn.textContent = '✓ ADICIONADO';
+            btn.style.backgroundColor = '#28a745';
+            btn.style.color = 'white';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.backgroundColor = originalBg;
+                btn.style.color = '';
+            }, 1500);
+        }
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDropdown();
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            updateCartDropdown();
+        });
+        document.addEventListener('click', function(event) {
+            const cartContainer = document.querySelector('.cart-container');
+            const cartDropdown = document.getElementById('cartDropdown');
+            if (!cartContainer.contains(event.target)) {
+                cartDropdown.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

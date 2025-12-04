@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversas - Atende Fácil</title>
+    <link rel="stylesheet" href="css/07.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+        <div class="side-menu" id="sideMenu">
+      <button class="close-btn">&times;</button>
+
+      <div class="menu-header">
+        <h3>Menu Atende Fácil</h3>
+      </div>
+
+      <nav class="menu-links">
+        <a href="3home.html" class="menu-item">Início (Home)</a>
+        <a href="11agendamento.html" class="menu-item">Meus agendamentos</a>
+        <a href="7chatC.html" class="menu-item menu-highlight">Chat</a>
+        <a href="historico12.html" class="menu-item">Histórico de serviços</a>
+        <a href="4favoritados.html" class="menu-item">Favoritos</a>
+      </nav>
+
+      <div class="menu-footer">
+        <a href="6PerfilC.html" class="edit-profile-btn">Editar perfil</a>
+      </div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-content">
+            <span class="menu-icon">&#9776;</span>
+            <span class="logo">Atende Fácil</span>
+            <span class="cart-info">Serviços · Carrinho (0)</span>
+        </div>
+    </header>
+
+    <main class="chat-area">
+        <div class="conversation-list" id="conversation-list">
+            <div class="conversation-item active" data-chat-id="1">
+                <span class="prestador-name">Prestador 1</span>
+                <span class="last-message">Olá, como posso ajudar?</span>
+            </div>
+            <div class="conversation-item" data-chat-id="2">
+                <span class="prestador-name">Prestador 2</span>
+                <span class="last-message">Entendido! Confirmado!</span>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2 id="chat-title">Prestador 1</h2>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message prestador">
+                    <span class="user-label">P1</span>
+                    <p>Olá, como posso ajudar?</p>
+                    <span class="timestamp">5m ago</span>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="message-input" placeholder="Digite sua mensagem...">
+                <button id="send-button">Enviar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">Atende Fácil</div>
+            <div class="footer-section">
+                <h3>SOBRE</h3>
+                <p>Informações da empresa</p>
+                <p>Contato</p>
+            </div>
+            <div class="footer-section">
+                <h3>SUPORTE</h3>
+                <p>FAQ</p>
+                <p>Telefone</p>
+                <p>Chat</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2024 Atende Fácil. Todos os direitos reservados.
+        </div>
+    </footer>
+    <script src="javascript/js/07.js"></script>
+    <script src="assets/js/site.js"></script>
+</body>
+</html>

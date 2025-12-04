@@ -1,0 +1,404 @@
+/* Definição de Cores do Protótipo (Sem Rosa) */
+:root {
+    --color-dark-green: #194435; /* Fundo do header/footer/Botões Principais Escuros */
+    --color-text-light: #F7F7F7; /* Texto em fundos escuros */
+    --color-background-light: #F7F7F7; /* Fundo principal */
+    --color-highlight: #75a28c; /* Destaque, logo e botões em verde claro */
+    --color-light-background: #eaf1ee; /* Fundo muito claro para o side menu */
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--color-background-light);
+    color: #333333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- ESTILOS DO CABEÇALHO (HEADER) --- */
+.main-header {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    padding: 15px 0;
+}
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: flex-start; /* Para acomodar o ícone do menu */
+    align-items: center;
+}
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-highlight);
+}
+.top-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto; /* Empurra os links para a direita */
+}
+.nav-link {
+    color: var(--color-text-light);
+    transition: color 0.2s;
+}
+.nav-link:hover {
+    color: var(--color-highlight);
+}
+.nav-link-active {
+    font-weight: bold;
+    color: var(--color-highlight);
+}
+.search-input {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+    width: 150px;
+}
+
+/* --- NOVO: ÍCONE DO MENU LATERAL --- */
+.menu-icon {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+    margin-right: 15px;
+    display: block; 
+}
+
+/* --- NOVO: MENU LATERAL (SIDE MENU) --- */
+.side-menu {
+    height: 100%;
+    width: 0; /* Inicialmente oculto */
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    background-color: var(--color-light-background); 
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 60px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-menu.open {
+    width: 300px; /* Largura aberta */
+}
+
+.close-btn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+}
+
+.menu-header {
+    padding: 15px 20px;
+    color: var(--color-dark-green);
+    border-bottom: 1px solid #ccc;
+}
+
+.menu-links {
+    padding: 10px 0;
+    flex-grow: 1;
+}
+
+.menu-item {
+    padding: 15px 20px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #333;
+    display: block;
+    transition: background-color 0.2s;
+    font-weight: bold;
+}
+
+.menu-item:hover {
+    background-color: #e0e6e3;
+}
+
+/* Estilo para a opção de destaque (Cancelar agendamento) */
+.menu-highlight {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+}
+
+.menu-highlight:hover {
+    background-color: #2b5749;
+}
+
+/* Estilo para o botão "Editar perfil" (Rodapé do menu) */
+.menu-footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #ccc;
+}
+
+.edit-profile-btn {
+    background-color: var(--color-highlight);
+    color: var(--color-dark-green);
+    padding: 12px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.edit-profile-btn:hover {
+    background-color: #619178;
+}
+
+/* --- BANNER DE LOCALIZAÇÃO --- */
+.location-banner {
+    background-color: var(--color-dark-green);
+    padding: 30px 20px;
+    color: var(--color-text-light);
+}
+
+.location-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; 
+}
+
+.location-text {
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.location-input {
+    padding: 10px 15px;
+    border: 2px solid #ccc; 
+    border-radius: 4px;
+    width: 200px;
+    outline: none;
+}
+.location-input:focus {
+    border-color: var(--color-highlight); 
+}
+
+.location-or {
+    font-weight: bold;
+}
+
+.location-button {
+    background-color: var(--color-highlight); 
+    color: var(--color-dark-green); 
+    border: none;
+    padding: 10px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.location-button:hover {
+    background-color: #619178; 
+}
+
+.location-geo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.geo-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.geo-text {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.geo-consent {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 5px;
+}
+
+
+/* --- ESTILOS GERAIS DE SEÇÃO --- */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.section-title-highlight {
+    font-size: 32px;
+    text-align: center;
+    color: var(--color-dark-green); /* Título de seção em Verde Escuro */
+    margin-bottom: 40px;
+    font-weight: 900;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 60px 0;
+}
+
+
+/* --- SEÇÃO FAXINEIRA --- */
+.service-cards-large {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.service-card-large {
+    background: #fff;
+    width: 350px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.service-image {
+    height: 200px;
+    background-color: #ddd; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.service-card-large h3 {
+    font-size: 18px;
+    color: var(--color-dark-green);
+    padding: 15px;
+}
+
+
+.service-btn {
+    width: 100%;
+    background-color: var(--color-dark-green); /* Botão em Verde Escuro */
+    color: var(--color-text-light);
+    border: none;
+    padding: 15px 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.service-btn:hover {
+    background-color: #2b5749;
+}
+
+
+
+/* --- ESTILOS DO RODAPÉ (FOOTER) --- */
+.main-footer {
+    background-color: var(--color-dark-green);
+    color: var(--color-text-light);
+    padding: 30px 0 10px 0;
+    margin-top: 50px;
+    text-align: center;
+}
+.footer-columns {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    text-align: left;
+}
+.footer-column {
+    flex: 1;
+    min-width: 150px;
+}
+.footer-column h4 {
+    color: var(--color-highlight);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+.footer-column a {
+    transition: color 0.2s;
+}
+.footer-column a:hover {
+    color: var(--color-highlight);
+}
+.logo-col {
+    flex: 2;
+    font-size: 30px;
+    color: var(--color-highlight);
+}
+.copyright {
+    margin-top: 30px;
+    font-size: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .location-content {
+        justify-content: space-around;
+        gap: 10px;
+    }
+    .location-text {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-card {
+        flex-direction: column;
+    }
+    .about-info {
+        padding: 20px;
+    }
+    .about-title {
+        font-size: 20px;
+    }
+    .footer-columns {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
